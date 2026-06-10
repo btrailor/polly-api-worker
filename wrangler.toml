@@ -1,0 +1,33 @@
+name = "polly-mission-control-api"
+main = "src/index.ts"
+compatibility_date = "2024-06-08"
+
+# Route on digitalartifacts.studio domain
+# Deployed to workers.dev + custom domain via zone_id
+routes = [
+  { pattern = "openclaw-api.digitalartifacts.studio/*", zone_id = "b71982fe8f2e273ce406dde97aa122a2" }
+]
+
+[env.production]
+name = "polly-mission-control-api"
+routes = [
+  { pattern = "openclaw-api.digitalartifacts.studio/*", zone_id = "b71982fe8f2e273ce406dde97aa122a2" }
+]
+
+[env.staging]
+name = "polly-mission-control-api-staging"
+
+# CORS headers for the dashboard
+[[headers]]
+for = "/*"
+[headers.values]
+Access-Control-Allow-Origin = "*"
+Access-Control-Allow-Methods = "GET, POST, OPTIONS"
+Access-Control-Allow-Headers = "Content-Type"
+
+# Environment variables
+[vars]
+OPENCLAW_URL = "https://claw.clarencebojangles.dev"
+
+# Secrets (set via `wrangler secret put`)
+# OPENCLAW_TOKEN = set as encrypted secret
